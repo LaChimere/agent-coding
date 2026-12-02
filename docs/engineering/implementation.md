@@ -5,6 +5,26 @@ review/repair records under ignored `evals/out/` are not attached to this PR. PR
 independently inspect those records from the repository. The committed corpus controls and
 distribution tests can be rerun; they do not make the separate native and review evidence public.
 
+## 2026-12-02 Standing host guidance alignment — local checks passed; live host behavior not reverified
+
+Decided in [D-015](../decisions.md). Aligned `config/copilot/copilot-instructions.md`,
+`config/pi/AGENTS.md` and `config/grok-bot/INSTRUCTIONS.md` with the standing `Communication`,
+`Authority and approval`, ten-row `Engineering methods` routing table and missing-package fallback
+shared by `config/codex/AGENTS.md`, `config/claude/CLAUDE.md` and `config/antigravity/AGENTS.md`.
+Removed Copilot's `Personal review budget` section, updated `config/antigravity/AGENTS.md` to show
+`/engineering:implement-task`, and retained Pi and Grok Bot runtime rules under
+`## Pi host boundaries` and `## Grok Bot host boundaries`.
+
+- `evals/tests/distribution.test.ts` adds one compact parity test for the shared `Communication`
+  and `Authority and approval` sections, ten routing keys and common methods, missing-package
+  fallback, Antigravity invocation example, removed Copilot review budget and critical Pi/Grok Bot
+  authorization boundaries.
+- Local validation with Bun 1.4.5 (repository pins Bun 1.4.2): `git diff --check`; `bun run check`
+  (exit 0; same 8 pre-existing `useLiteralKeys` infos); `bun test --isolate
+  tests/distribution.test.ts` (59 pass, 0 fail); `bun run start -- validate` (22 cases, 48 checks).
+- Not verified: live host loading or model behavior for the updated Copilot, Pi, Grok Bot or
+  Antigravity instruction files; native host qualification limits recorded below remain unchanged.
+
 ## 2026-11-28 user-invoked skills — implemented; behavior checked on Claude Code before and after a rewrite, basic checks on Codex, Pi, Antigravity and Copilot CLI
 
 Decided in [D-014](../decisions.md). Added
@@ -654,7 +674,8 @@ and commits, publication and production installation require their own authoriza
 
 ## Package and host qualification
 
-Current implementation: nine lifecycle skills plus `spar` and `rubber-duck`, six detailed
+2026-10-18 baseline implementation (later updated by D-011 through D-015 above): nine lifecycle
+skills plus `spar` and `rubber-duck`, six detailed
 review briefs, sequencing/atomicity, quality, publication, stateful and project-knowledge methods.
 The [alignment map](alignment.md) identifies capability ownership and composition.
 Codex standing Communication/Authority rules, its runtime fragment and worker profiles remain

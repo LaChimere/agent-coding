@@ -67,7 +67,7 @@ authority rules, and name no models. Evidence for each skill is recorded in
 
 | Capability | Responsibility | Entry/resource |
 |---|---|---|
-| Host standing Communication / Authority | Retained continuously; relevant even without skill invocation | config/antigravity/AGENTS.md, config/codex/AGENTS.md, config/claude/CLAUDE.md and config/copilot/copilot-instructions.md |
+| Host standing Communication / Authority | Retained continuously; relevant even without skill invocation | config/antigravity/AGENTS.md, config/codex/AGENTS.md, config/claude/CLAUDE.md, config/copilot/copilot-instructions.md, config/pi/AGENTS.md and config/grok-bot/INSTRUCTIONS.md |
 | Codex approval, network, discovery, memories, Code Mode, wakefulness and agent settings | Retained as personal host configuration, not universal method defaults | config/codex/config.toml and agents/ |
 | Fixed personal worker profiles | Retained as available user-configured choices; portable methods do not require them | config/codex/agents/; Claude keeps only the reviewer in config/claude/agents/; Antigravity uses built-in `research` / `define_subagent` (D-013) |
 | Main PR/artifact review and six detailed checking briefs | Integrated, including applicability, scope and double-confirmation | code-review and references/reviewers/ |
@@ -78,10 +78,10 @@ authority rules, and name no models. Evidence for each skill is recorded in
 | Revert/mutation verification | Preserved as selected proof methods; universal execution removed in favor of task/risk scope | verification-evidence and code-review |
 | Git authorization, selective staging, exact-head merge and safe failure recovery | Preserved separately from merely reporting review results | release-and-rollout and references/git-publication.md |
 | Shared-state interruption recovery | Preserved rerunnable scoped scripts and credential/side-effect boundaries | references/stateful-work.md |
-| Cheap classification then stronger investigation | Preserved as a host-configurable strategy; no mandatory model in portable policy | continuous-work and personal Antigravity/Codex/Claude routing |
+| Cheap classification then stronger investigation | Preserved as a host-configurable strategy; no mandatory model in portable policy | continuous-work and personal routing across config/ host adapters |
 | Project docs, decision/lesson records, explainers and directly related refresh | Preserved; established contracts outrank unauthorized implementation changes | references/project-knowledge.md |
 | Claude shared-component confirmation and publication boundaries | Removed by D-011; the Codex-aligned Authority rules and the Git reference apply | None |
-| Copilot three-round review budget | Retained as a host-specific bound; exhaustion never becomes approval. Removed for Claude by D-011 | config/copilot/copilot-instructions.md |
+| Copilot three-round review budget | Removed by D-015 (and for Claude by D-011); review bounds follow `code-review` and consuming-project policy | None |
 | Independent image-scanning specialist | Unchanged; separate domain capability | skills/scan-image-vulnerabilities/ |
 
 The Copilot adapter uses the same complete methods without inventing a native installer; it remains

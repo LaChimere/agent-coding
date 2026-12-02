@@ -120,8 +120,9 @@ pi install /absolute/path/to/agent-coding/plugins/engineering
 
 Local Pi packages are loaded from the resolved path, not copied. For an acceptance test, register
 an isolated candidate copy in a separate `PI_CODING_AGENT_DIR` and verify `pi list` plus the actual
-skill inventory. Use `/skill:understand-codebase` or natural-language tasks. Optional
-`config/pi/AGENTS.md` provides entry guidance. Review project package declarations before trust.
+skill inventory. Use `/skill:understand-codebase` or natural-language tasks. Optional `config/pi/AGENTS.md` mirrors
+the standing Codex/Claude/Antigravity guidance and method routing alongside Pi's loading,
+shadowing, permission and continuation boundaries. Review project package declarations before trust.
 Pi process permissions need host/container enforcement; project trust is not a sandbox.
 Subagents and planning extensions are optional actual capabilities, not assumed defaults.
 
@@ -140,7 +141,9 @@ must say whether package auto-discovery or this explicit loading mode was exerci
 
 Provide the complete `plugins/engineering` tree to an authorized project folder on the Bot's
 computer, preserving `skills/` and `references/` together. Configure the Bot with the reviewed
-`config/grok-bot/INSTRUCTIONS.md`, pointing it to that package location. Native skill import,
+`config/grok-bot/INSTRUCTIONS.md` (which mirrors the standing Codex/Claude/Antigravity guidance and
+method routing alongside Grok Bot's delegation, connector and routine boundaries), pointing it to
+that package location. Native skill import,
 when available, must be checked for preservation of relative dependencies and discovery of every
 skill; no universal Grok plugin installation command is asserted here.
 
@@ -216,9 +219,11 @@ the guidance. Personal host preferences remain allowed under D-009; they are not
 - [Grok skills and routines](https://docs.x.ai/grok-bot/skills-routines-and-automations)
 - [Grok files and results](https://docs.x.ai/grok-bot/files-and-results)
 
-## Copilot guidance retained
+## Copilot
 
-`config/copilot/copilot-instructions.md` preserves the existing personal standing policy and points
-to the same engineering package. Use the host's actual supported skill/file loading mechanism.
-Native installation and behavior have not been qualified for this revision; the discovery and
-invocation checks of the D-014 skills are recorded in [implementation.md](implementation.md).
+`config/copilot/copilot-instructions.md` mirrors the standing Codex/Claude/Antigravity guidance and
+method routing (D-015) and points to the same engineering package through Copilot's actual
+supported skill or file loading mechanism, keeping the complete package together so bundled
+references resolve. Native installation and behavior have not been qualified for this revision; the
+discovery and invocation checks of the D-014 skills are recorded in
+[implementation.md](implementation.md).
