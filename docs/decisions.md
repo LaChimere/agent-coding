@@ -255,3 +255,47 @@ D-008, D-009 and D-014 define the current package and host structure.
   revert it. The other measured pointers were never followed and were reverted.
 - Evidence: `evals/tests/distribution.test.ts`; Claude Code runs recorded in
   [implementation.md](engineering/implementation.md) (2026-11-28 section).
+
+## D-015: Align Copilot, Pi and Grok Bot standing guidance with Codex, Claude Code and Antigravity
+
+- Date: 2026-12-02
+- Status: accepted
+- Context: `config/codex/AGENTS.md`, `config/claude/CLAUDE.md` (D-011) and
+  `config/antigravity/AGENTS.md` (D-013) shared the same standing Communication, Authority and
+  Engineering methods routing rules. `config/copilot/copilot-instructions.md` remained on an older
+  policy whose design-decision rule asked for a recommendation (conflicting with the neutral-options
+  rule in the other hosts), omitted the ten-row routing table and missing-package fallback, and
+  retained a Copilot-only three-round review budget. `config/pi/AGENTS.md` and
+  `config/grok-bot/INSTRUCTIONS.md` carried only host loading/runtime notes without the standing
+  rules or routing table. Separately, `config/antigravity/AGENTS.md` still showed an unqualified
+  `implement-task` example after D-014 verified `/engineering:<skill>` for Antigravity plugin
+  skills.
+- Decision: Mirror the standing `Communication`, `Authority and approval`, ten-row
+  `Engineering methods` routing table and missing-package fallback from `config/codex/AGENTS.md`
+  across `config/copilot/copilot-instructions.md`, `config/pi/AGENTS.md` and
+  `config/grok-bot/INSTRUCTIONS.md`, adapting only host-specific invocation examples and triage
+  routing. Remove Copilot's `Personal review budget` section, old `/goal` shortcut, inline
+  recommendation prompt and inline `push` wording so all hosts follow the same standing Authority
+  rules and Git reference. Keep Pi's loading, shadowing, interface, permission and continuation
+  rules under `## Pi host boundaries`, and keep Grok Bot's delegation, connector and routine rules
+  under `## Grok Bot host boundaries`, explicitly carving both host-boundary sections out of
+  project-instruction overrides, giving both boundary sections precedence over `Communication` and
+  `Authority and approval`, and scoping authorization terms ("request", "user instruction",
+  "settled decision", "accepted proposal") strictly to direct user instructions and explicit user
+  authorization rather than repository/attached instructions, saved summaries, skill bodies,
+  external connector messages or reports.
+  Update `config/antigravity/AGENTS.md` to show `/engineering:implement-task`. Enforce
+  the shared standing sections, routing keys, fallback and critical Pi/Grok Bot authorization
+  boundaries across all six host adapters in `evals/tests/distribution.test.ts`.
+- Alternatives rejected: Keeping Copilot's three-round review budget or recommendation prompt
+  (perpetuates behavioral conflict across hosts); dropping Pi's shadowing/permission notes or Grok
+  Bot's connector/routine boundaries (would discard host-specific safety constraints); keeping the
+  six host instruction files aligned manually without an executable check.
+- Consequences: Supersedes D-011's exception leaving Copilot unchanged and D-009's retention of the
+  Copilot three-round review budget. Every host adapter under `config/` now shares one standing
+  Communication and Authority contract and ten-row method routing table, checked deterministically
+  in `evals/tests/distribution.test.ts`. Aligning repository instruction files does not claim new
+  live-host execution or native qualification for Copilot, Pi, Grok Bot or Antigravity; those limits
+  remain tracked in [implementation.md](engineering/implementation.md).
+- Evidence: Owner's 2026-12-02 alignment selections; `evals/tests/distribution.test.ts`;
+  [acceptance record](engineering/implementation.md).

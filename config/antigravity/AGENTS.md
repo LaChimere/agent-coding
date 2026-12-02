@@ -23,7 +23,7 @@ These are personal defaults for every repository. More specific `GEMINI.md` or `
 
 Use the complete installed `engineering` package. These personal defaults remain in effect even
 when no skill is selected. Project instructions add their own contracts. Use actual discovered
-skill names such as `implement-task`; the host owns sessions and permissions.
+qualified names such as `/engineering:implement-task`; the host owns sessions and permissions.
 
 | Before you | Read from the installed engineering package |
 |---|---|
