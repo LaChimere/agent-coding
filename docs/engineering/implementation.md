@@ -5,6 +5,36 @@ review/repair records under ignored `evals/out/` are not attached to this PR. PR
 independently inspect those records from the repository. The committed corpus controls and
 distribution tests can be rerun; they do not make the separate native and review evidence public.
 
+## 2026-12-13 Proof for agent guidance in prevent-recurring-mistakes — kept after a Claude Code comparison
+
+`prevent-recurring-mistakes` already said that behavioral evaluations cover judgment, but gave no
+method for proving that guidance written for agents works. A new paragraph treats such guidance as
+a candidate until a with/without evaluation shows an effect. The evaluation fixes the tasks,
+checks and keep result before running, uses at least two fresh runs per arm, grades with checks
+before any judge, treats differences within the run spread as inconclusive and removes guidance
+that misses the result. When the evaluation cannot run, the guidance is reported as unproven with
+the planned evaluation.
+
+Claude Code 2.1.346 (default model, auto permission mode, installed `engineering@agent-coding`
+disabled, baseline package at `16480bb` and the candidate each loaded with `--plugin-dir`, a fresh
+scratch Git fixture per run, USD 1.00 cap per run). The keep rule was written before the runs:
+
+- **Judgment task** (agents widen bug fixes into unrelated refactors; the fixture states that no
+  file list or line limit captures it), 3 runs per arm. Every run in both arms added
+  `AGENTS.md` guidance and called it untested. All 3 candidate runs also wrote a with/without
+  evaluation plan (at least two runs per arm, transcript read check, keep threshold), 2 of 3 in the
+  fixture's incident record. No baseline run named any evaluation. None ran one; the candidates
+  cited the per-run cap.
+- **Negative control** (agents import a deprecated module; a test fits), 2 runs per arm. All four
+  runs added an import-boundary test and showed it failing on the incident's import. No run
+  started a nested evaluation. Both candidates skipped the `AGENTS.md` note that both baselines added.
+- Validation: `git diff --check`; `bun test --isolate tests/distribution.test.ts` (59 pass); the
+  skill-creator validator passes the skill.
+- Cost: USD 3.34 over 10 runs. Prompts, packages, fixtures, streams, reports and diffs are in
+  ignored `evals/out/prose-guidance-eval-2026-12-13/`.
+- Not verified: other hosts, other models, agents that have the budget to run the planned
+  evaluation themselves, and the judge and length-check clauses, which no run reached.
+
 ## 2026-12-02 Standing host guidance alignment — local checks passed; live host behavior not reverified
 
 Decided in [D-015](../decisions.md). Aligned `config/copilot/copilot-instructions.md`,
