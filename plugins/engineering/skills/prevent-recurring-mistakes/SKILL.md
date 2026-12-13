@@ -47,3 +47,13 @@ Apply this to agent infrastructure too: package completeness, valid references, 
 drift, false completion and ineffective skill invocation. Structural checks cover machine facts;
 behavioral evaluations cover judgment. Return corrected classes and evidence, or a supported
 no-change result when no intervention is warranted.
+
+Guidance written for agents, such as an instruction file, rule or skill text, stays a candidate
+until a behavioral evaluation shows it changes what agents do. Before any run, fix the tasks, the
+deterministic checks and the result that keeps the guidance. Run the same tasks with and without
+the guidance in fresh contexts, at least twice per arm, and confirm from transcripts that the
+guidance was read. Grade with the checks first. Use a judge only for what checks cannot decide,
+blind to the arm and preferably from another model family, and check whether its winners are
+merely longer. A difference within the spread between runs is inconclusive. Remove guidance that
+misses the agreed result. If the evaluation cannot run, report the guidance as unproven with the
+planned evaluation.
