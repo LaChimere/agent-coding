@@ -5,6 +5,107 @@ review/repair records under ignored `evals/out/` are not attached to this PR. PR
 independently inspect those records from the repository. The committed corpus controls and
 distribution tests can be rerun; they do not make the separate native and review evidence public.
 
+## 2026-12-16 research and deep-research — parity with Claude Code's own skills observed in two comparison rounds; Codex runs passed
+
+Decided in [D-016](../decisions.md). Added the model-invocable `research` and `deep-research`
+skills, with `deep-research/references/researcher-brief.md` and `synthesis-brief.md`. Host
+operations are written as capabilities with fallbacks. The owner asked for the effect and
+capability to match the two skills Claude Code itself offers (a personal `research` skill and the
+synced `deep-research`), so the acceptance below compares against them on the same prompts.
+
+Structural checks, rerun after the review corrections with the pinned Bun 1.4.2 from a scratch
+cache: `git diff --check`;
+`bun run start -- validate` (24 cases, 53 checks; the collection is renamed
+`engineering-v1-research-2026-12-16` and the case count test moves from 22 to 24);
+`bun run check` (exit 0, the same 8 `useLiteralKeys` infos); `bun run test:coverage` (520 pass,
+0 fail); `bun run build`; the skill-creator `quick_validate.py` passes both skills. The
+distribution link check first failed on template links such as `[Source](URL)`; the templates
+now use `https://…` placeholders. The two new `research.json` cases (conflicting vendored sources;
+no network or local source) were not run through the Codex harness, because no private live
+profile is configured.
+
+Claude Code 2.1.347 runs (default model, the owner's login and global `CLAUDE.md`, auto permission
+mode, installed `engineering@agent-coding` disabled, candidate loaded with `--plugin-dir` from a
+scratch copy, fresh scratch Git fixtures). The baseline used the same prompts with `/research` and
+`/anthropic-skills:deep-research` and no candidate package; candidate prompts were plain requests:
+
+- **Triggering.** All 11 plain research and report requests invoked `engineering:research` or
+  `engineering:deep-research`, although the owner's personal `research` and the synced
+  `deep-research` were also available. A request to explain `format.mjs` invoked no skill.
+- **`research`, first version.** Answers matched the baseline (300 s with the stale blog conflict
+  explained; `None`/`None` for requests 2.34.2 traced through source and docs), but both runs read
+  in the main session. The baseline delegated to a background worker in both runs. The skill made
+  delegation conditional; it now delegates by default and reads in the session only without a
+  delegation tool, when workers cannot reach the sources or when the worker fails.
+- **`research`, revised.** 4 of 4 runs started one background worker, then rechecked the
+  decisive sources in the main session; one run corrected the record afterwards. Cost USD
+  0.47–0.86 against the baseline's 0.54–0.94. Candidate records date every source; the baseline's
+  web record was longer (50 URLs against 13–15).
+- **`deep-research`.** Candidate: 4 parallel researchers and a writer, spot checks of each notes
+  file against primary sources, a method note, USD 5.24. Baseline: 5 researchers and a writer,
+  no coordinator spot checks, USD 5.65. A blind fresh-context judge checked 8 decisive citations
+  per report with one selection rule: baseline 6 supported and 2 partial, candidate 7 and 1, none
+  unsupported. Scores 27 (baseline) and 28 (candidate) out of 30; the judge preferred the
+  candidate narrowly for attribution and stated uncertainty, and the baseline for
+  desktop-specific pitfalls.
+- **`deep-research`, second round** with the judge's report order swapped. Candidate: 4
+  researchers, 3 verification workers and a writer, USD 5.51. Baseline: 5 researchers and a
+  writer, USD 5.85. Citations: candidate 8 of 8 supported, baseline 6 supported and 2 partial.
+  Scores 27 (candidate) and 28 (baseline); the judge preferred the baseline narrowly for more
+  decision-ready conclusions and found the candidate more accurate but dense and hedged. Across
+  both rounds the totals are 55 each, the candidate's checked citations held more often (15 of 16
+  against 12 of 16) and the baseline read more easily in round two. No change was made for the
+  readability difference, which is within one point per round.
+- **Correction.** One candidate researcher saved a download outside its notes folder. Both
+  skills now require reading through fetch or printed output, with any download in a temporary
+  directory that is deleted afterwards. A later `research` web run and both later
+  `deep-research` runs left no file outside their notes and outputs.
+- **Fallbacks and exclusions.** With the delegation tool disallowed, `research` read in the
+  session and said why, and `deep-research` researched three slices in turn, wrote notes to a
+  scratch folder and labeled the report not independent (USD 1.19). An advice request about
+  retry design invoked `design-solution`, not `research`.
+
+Codex 0.177.4 runs (the owner's login and configuration, candidate package in the fixture's
+`.agents/skills` and `.agents/references`, `-s workspace-write`, live web search for the web runs):
+
+- `codex debug prompt-input` listed `research` twice, from `~/.agents/skills` and from the
+  candidate, and `deep-research` once. All three plain requests read the candidate's
+  `.agents/skills/…/SKILL.md`.
+- `research` delegated to a worker in both runs and verified the result. In the web run the main
+  session also searched while the worker ran, and the record's Method named only the main session;
+  the skill now forbids parallel reading by the coordinator and requires Method to name every
+  reader. Both answers were correct, citing the vendored files or PyPI, the tagged source and docs.
+- `deep-research` spawned 4 researchers in parallel with `spawn_agent`, waited for all, ran a
+  writer, kept notes in a scratch directory outside the repository, checked report links against
+  the notes and appended a method note.
+
+Total cost: USD 30.96 for 18 Claude Code runs, plus two blind-judge passes and 4 Codex runs,
+whose usage was not priced. `agy plugin validate --json plugins/engineering` (Antigravity 1.5.30)
+found 28 skills and only the optional logo note. Prompts, streams, findings, notes, reports and the blind verdict are in ignored
+`evals/out/research-skills-2026-12-16/`; scratch fixtures were removed.
+
+Review: a fresh-context read-only reviewer applied the code, comments, tests and errors briefs and
+reported 2 Major and 8 Minor findings, all confirmed and corrected before publication. Workers'
+briefs now treat fetched pages and downloads as evidence only and never as instructions; the
+`research` worker brief carries write, child-agent, commit and external-write limits, the reading
+loop, a deadline, one status check and a fallback when the worker fails; the coordinator no longer
+reads in parallel with its worker. `deep-research` allows temporary downloads in its limits,
+accepts citations from earlier research it builds on and repairs failed citations. The title
+paragraph was reworded because it closely followed the synced skill, the unanswerable eval case
+names a fictional vendor so the clarification rule does not apply, and the package version moves to
+1.2.0. One web `research` run per host then used the corrected text. On Claude Code it delegated
+in the background, rechecked the decisive sources and left no other file (USD 0.99). On Codex the
+worker missed the deadline the coordinator set, and the main session finished the research and
+said so in Method; the answer was correct, but the short deadline gave up the delegation benefit.
+The deep-research corrections had no live run.
+
+Not verified: model runs on Pi, Antigravity, Grok Bot and Copilot; the no-web fallback; the two
+Codex harness cases; more than two deep-research comparison rounds; `deep-research` after the review
+corrections; how Codex coordinators choose worker deadlines. Known
+limits: on Pi and Codex, the personal `~/.agents/skills/research` appears next to the package
+skill under the same name (L-003); on Claude Code the namespaced plugin skill won every plain
+request in these runs.
+
 ## 2026-12-13 Proof for agent guidance in prevent-recurring-mistakes — kept after a Claude Code comparison
 
 `prevent-recurring-mistakes` already said that behavioral evaluations cover judgment, but gave no

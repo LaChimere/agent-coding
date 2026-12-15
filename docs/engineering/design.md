@@ -56,6 +56,15 @@ with design and review without becoming mandatory extra stages. Detailed reviewe
 sequencing/atomicity, quality and project-knowledge methods remain behind relevant task pointers.
 See [capability preservation](alignment.md) and D-009 for the full mapping.
 
+D-016 adds two model-invocable research skills. They read external sources and write only their
+cited findings, notes and report; neither changes anything else. Their descriptions exclude the design and codebase
+questions that `design-solution` and `understand-codebase` own.
+
+| Skill | Input and result |
+|---|---|
+| `research` | An external factual question; returns one findings file with primary sources, conflicts, gaps and who did the reading |
+| `deep-research` | A question that needs many sources; returns a narrative report synthesized from parallel researchers' checked notes, with missing slices and independence stated |
+
 D-014 adds user-invoked skills. Only the user starts them where the host's skill
 loader reads the manual-invocation setting (see [hosts.md](hosts.md)); lifecycle skills may point to
 them by relative link. Each skill's method is in its SKILL.md, which links a shared reference where
@@ -80,7 +89,7 @@ one already owns the rule.
 | `maintain-formal-verification-skill` | Existing formal verification after code changes; returns per-check outcomes separating drift from bugs |
 
 These are independent entry points in one installed package, not mandatory stages.
-Native syntax may differ; natural language remains supported for the lifecycle skills, while
+Native syntax may differ; natural language remains supported for the lifecycle and research skills, while
 user-invoked skills run when named. A request to investigate or review remains read-only. `implement-task` contains task-dependent feature, repair, refactoring
 and performance methods rather than separate public skills for each step.
 

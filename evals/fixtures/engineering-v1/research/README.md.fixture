@@ -1,0 +1,4 @@
+# Orders service
+
+Internal service that caches order summaries with quill-cache. Vendored library documents live
+under `vendor/quill-cache/`. Team notes live under `notes/`.
