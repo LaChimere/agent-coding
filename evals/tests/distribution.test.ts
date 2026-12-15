@@ -21,11 +21,13 @@ const pluginNames = codexCatalog.plugins.map((plugin) => plugin.name);
 const modelInvokedSkills = [
   'code-review',
   'create-verification-skill',
+  'deep-research',
   'design-solution',
   'implement-task',
   'maintain-verification-skill',
   'prevent-recurring-mistakes',
   'release-and-rollout',
+  'research',
   'rubber-duck',
   'spar',
   'understand-codebase',

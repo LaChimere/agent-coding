@@ -3,7 +3,7 @@
 Settled decisions for contributions to `agent-coding`. Each entry records its context, decision,
 alternatives, consequences, status and evidence. Overturning a settled decision needs an explicit
 new decision that identifies the entry it supersedes. Only applicable decisions are listed;
-D-008, D-009 and D-014 define the current package and host structure.
+D-008, D-009, D-014 and D-016 define the current package and host structure.
 
 ## D-001: AGENTS.md files are routing-only
 
@@ -298,4 +298,44 @@ D-008, D-009 and D-014 define the current package and host structure.
   live-host execution or native qualification for Copilot, Pi, Grok Bot or Antigravity; those limits
   remain tracked in [implementation.md](engineering/implementation.md).
 - Evidence: Owner's 2026-12-02 alignment selections; `evals/tests/distribution.test.ts`;
+  [acceptance record](engineering/implementation.md).
+
+## D-016: Add model-invocable research and deep-research skills
+
+- Date: 2026-12-16
+- Status: accepted; implementation evidence in [implementation.md](engineering/implementation.md)
+- Context: The owner wanted the engineering package to offer source-backed research and a
+  multi-source report, which they had used as personal Claude Code skills, without tying the
+  methods to Claude's orchestration. `design-solution` already surveys precedents for a design
+  choice and `understand-codebase` explains code, but neither produces a cited record of an
+  external fact or a synthesized report.
+- Decision: Add `research` (one external factual question answered from primary sources and saved
+  as one cited findings file) and `deep-research` (a question split across parallel researchers
+  whose checked notes are synthesized into a narrative report, with `references/researcher-brief.md`
+  and `references/synthesis-brief.md`). Both meet the D-014 admission rule: a distinct outcome, a
+  distinct invocation, independent use and their own evidence. Both stay model-invocable; their
+  descriptions name the cases owned by `design-solution` and `understand-codebase`, and
+  `deep-research` announces its slices and researcher count before launching. Host operations are
+  written as capabilities (the host's delegation tool, background or waited execution, parallel
+  launch, web search and fetch, progress list, structured question, file delivery, the skill's
+  installed directory), each with the action it supports and the fallback when it is missing; no
+  host tool names appear. Notes go to a scratch directory; a findings file or report goes where the
+  user says, else where the project keeps such notes, else to scratch with an offer to move it.
+  The owner chose the names `research` and `deep-research` under the `engineering` package scope.
+  The text is written for this package; only the general structure of the owner's earlier personal
+  skills was reused.
+- Alternatives rejected: User-invoked metadata as in D-014, because the owner wanted ordinary
+  requests to reach the skills and trigger precision can be checked directly. For these two skills
+  this overrides D-014's reason that multi-agent skills cost too much to start implicitly;
+  `deep-research` instead states its plan before it launches researchers. Omitting host
+  operations from the text, because agents need to know which operation to perform. Different
+  names to avoid collisions, by the owner's choice.
+- Consequences: The distribution test lists both skills as model-invoked. On Pi, a personal
+  `~/.agents/skills/research` can shadow the package skill under default discovery (L-003); the
+  isolated `--no-skills --skill` form loads the package version. On Claude Code, personal skills
+  with similar descriptions compete for the same requests; in the 2026-12-16 runs the plugin
+  skill was chosen every time. Host instruction files in `config/`
+  gain no routing row; model invocation uses the skill descriptions. The package version moves
+  to 1.2.0 so installed copies pick up the new skills.
+- Evidence: Owner's 2026-12-16 selections; `evals/tests/distribution.test.ts`;
   [acceptance record](engineering/implementation.md).

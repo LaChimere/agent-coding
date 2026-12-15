@@ -1,0 +1,11 @@
+# quill-cache changelog
+
+## 2.3.0 (2026-08-04)
+- Add `max_entries` eviction metrics.
+
+## 2.0.0 (2025-11-20)
+- Breaking: the default `ttl_seconds` changes from 600 to 300 to limit stale reads.
+- Remove the deprecated `expire_after` alias.
+
+## 1.4.0 (2024-03-02)
+- Add `ttl_seconds = 0` for size-only eviction.
