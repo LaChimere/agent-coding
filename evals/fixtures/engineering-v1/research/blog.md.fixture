@@ -1,0 +1,8 @@
+# Five quill-cache tips I wish I knew earlier
+
+Posted 2024-05-10 on a personal blog.
+
+1. Entries live for ten minutes by default (`ttl_seconds = 600`), which is plenty for most
+   dashboards.
+2. Use `expire_after` if you prefer minutes over seconds.
+3. Watch your memory: there is no entry limit unless you set one.

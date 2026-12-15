@@ -4,8 +4,8 @@ Portable engineering methods for Antigravity, Grok Bot, Codex, Claude Code and P
 several: the same methods preserve goals, authority and evidence while the host runs the work.
 
 The `engineering` plugin covers understanding a project, designing and implementing tasks,
-real verification, review, release and prevention of recurring mistakes. Its nine lifecycle skills and two challenge skills are
-entry points, not a mandatory nine-stage pipeline. Small tasks remain small; persistent goals
+real verification, review, release, prevention of recurring mistakes and source-backed research. Its nine lifecycle skills, two challenge skills and two
+research skills are entry points, not a mandatory nine-stage pipeline. Small tasks remain small; persistent goals
 use the host's existing scheduling and state. A further set of user-invoked skills runs only when
 you call it by name, on hosts whose skill loader reads that setting (see
 [hosts](docs/engineering/hosts.md)).
@@ -25,6 +25,8 @@ you call it by name, on hosts whose skill loader reads that setting (see
 | `maintain-verification-skill` | Proven map/harness corrections, separated from product regressions |
 | `spar` | Evidence-based opposing perspectives on an explicitly selected decision |
 | `rubber-duck` | Independent constructive critique of a concrete work product |
+| `research` | A cited findings file answering an external factual question from primary sources |
+| `deep-research` | A narrative multi-source report built from parallel researchers' cited notes |
 
 User-invoked skills (call them by name, for example `/engineering:arena` in Claude Code or
 `$engineering:arena` in Codex):

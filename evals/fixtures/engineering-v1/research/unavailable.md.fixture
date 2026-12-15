@@ -1,0 +1,4 @@
+# Payments client
+
+This service calls an external payments API through the Paylark Python SDK. No SDK source,
+documentation or release notes are vendored in this repository.

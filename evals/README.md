@@ -187,7 +187,9 @@ unavailable runtime. Two staged episodes add an actual fresh Codex thread handof
 authorized local artifact release. Further cases cover verification drift and tool repair,
 positive specialist review, SPAR, Rubber Duck and coherent change sequencing. `refinement.json` adds read-only performance-evidence assessment, a safe storage-consumer
 control and a decision-complete handoff. Existing design, storage and explanation/release cases
-also cover the refined methods. These synthetic scenarios do not establish production task
+also cover the refined methods. `research.json` checks the research skill on vendored sources that
+conflict with a stale secondary note, and with no network or local source, where the record must
+state the gap instead of a remembered value. These synthetic scenarios do not establish production task
 frequency, application speedups or all host behavior.
 
 The existing-solution design cases in `refinement.json` compare frozen candidate evidence,

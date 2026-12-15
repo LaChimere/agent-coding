@@ -1,0 +1,14 @@
+# quill-cache 2.3 configuration reference
+
+This page is the maintainers' reference for quill-cache 2.3.0, published with the 2.3.0 release
+on 2026-08-04.
+
+## Entry lifetime
+
+`ttl_seconds` sets how long an entry stays readable after it is written. The default is
+**300 seconds**. Set `ttl_seconds = 0` to keep entries until they are evicted by size.
+
+## Size limit
+
+`max_entries` defaults to 10,000. When the limit is reached, the least recently read entry is
+evicted first.
