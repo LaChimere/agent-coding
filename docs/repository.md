@@ -9,7 +9,7 @@ and [acceptance record](engineering/implementation.md) define the current redesi
 - `plugins/engineering/` owns the complete portable engineering package: task skills, shared
   references, task-specific resources and native metadata. It does not implement another runtime.
 - `config/` owns host adapters and retained personal settings for Antigravity, Codex, Claude Code,
-  Pi, Grok Bot and the existing Copilot consumer. Standing policy, native syntax and capability
+  Pi, Grok Bot, Paseo and the existing Copilot consumer. Standing policy, native syntax and capability
   differences belong here; reusable product methods remain in the plugin.
 - `skills/` holds independently useful standalone specialists and their bundled resources.
 - `evals/` owns development cases, inert fixtures, versioned profiles, execution and grading.

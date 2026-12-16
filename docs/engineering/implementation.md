@@ -5,6 +5,36 @@ review/repair records under ignored `evals/out/` are not attached to this PR. PR
 independently inspect those records from the repository. The committed corpus controls and
 distribution tests can be rerun; they do not make the separate native and review evidence public.
 
+## 2026-12-16 Paseo agent profiles — six profiles probed on the owner's host
+
+Decided in [D-017](../decisions.md). Added `config/paseo/agent-profiles.json` with the owner's
+reviewer, implementation and research profiles, and the apply command in
+[hosts.md](hosts.md#paseo). The plugin and host instruction files are unchanged.
+
+- Probes: one probe agent per profile ran on Paseo 0.21.5 with agy 1.5.32, launched with the
+  profile's settings. Every system prompt arrived. Four agents quoted it word for word. The two
+  Codex agents confirmed it, and Paseo's stored session for each contained it.
+  - The Codex reviewer's `touch` failed with `Operation not permitted`.
+  - The implementation profile wrote a file in its workspace without a permission prompt, and it
+    refused to write outside the workspace because of its system prompt.
+  - Both research profiles searched the web and wrote a notes file. The Claude research worker
+    had no direct page fetch and used `curl`, because its prompt forbids delegating to the fetch
+    subagent.
+  - Paseo's agent status for four probes matched the profile's model, and the two Claude Opus
+    probes named `claude-opus-5-5` themselves. For Codex the status repeats the requested model,
+    and neither Codex agent could name its own model ID.
+- The documented apply command ran against the owner's host, and the stored list matched the file.
+  With an empty temporary Paseo home the merge produced the six repository profiles; before the
+  `// []` fallback it failed there with `Cannot iterate over null`.
+- `evals/tests/distribution.test.ts` lists `config/paseo/`, checks profile fields against Paseo's
+  schema and keeps the Codex reviewer's read-only sandbox. Removing that sandbox and misspelling a
+  field in an isolated copy failed both new tests.
+- Local validation with Bun 1.4.5 (repository pins Bun 1.4.2): `git diff --check`; `bun run check`
+  (exit 0); `bun test --isolate tests/distribution.test.ts` (63 pass, 0 fail).
+- Not verified: whether agents launched by Paseo discover the engineering skills; read-only
+  behavior of the Claude and Gemini reviewers, which rely on prompts in auto mode; whether an
+  orchestrator chooses profiles correctly from their notes.
+
 ## 2026-12-16 research and deep-research — parity with Claude Code's own skills observed in two comparison rounds; Codex runs passed
 
 Decided in [D-016](../decisions.md). Added the model-invocable `research` and `deep-research`

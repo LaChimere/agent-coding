@@ -1,0 +1,65 @@
+[
+  {
+    "id": "review-codex",
+    "name": "Review · Codex",
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "modeId": "auto",
+    "thinkingOptionId": "high",
+    "options": {
+      "sandbox_mode": "read-only"
+    },
+    "systemPrompt": "You are an independent read-only reviewer. Do not edit files and do not launch, message or delegate to other agents. Return findings with evidence and the coverage you achieved.",
+    "notes": "Independent read-only review or critique of a fixed diff, plan, design or test set: correctness, missing tests, unnecessary complexity. Default cross-family reviewer when the author was a Claude agent. Use for engineering code-review, rubber-duck, spar or arena judging. For a multi-family panel, launch together with Review · Claude and Review · Gemini. Writes are blocked by the Codex read-only sandbox."
+  },
+  {
+    "id": "review-claude",
+    "name": "Review · Claude",
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "modeId": "auto",
+    "thinkingOptionId": "high",
+    "systemPrompt": "You are an independent read-only reviewer. Do not edit files and do not launch, message or delegate to other agents. Return findings with evidence and the coverage you achieved.",
+    "notes": "Independent read-only review or critique of a fixed diff, plan, design or test set: correctness, missing tests, unnecessary complexity. Default reviewer when the author was not a Claude agent (such as Codex or Gemini), and the same-family fresh-context reviewer beside a cross-family one. Use for engineering code-review, rubber-duck, spar or arena judging. For a multi-family panel, launch together with Review · Codex and Review · Gemini. Runs in auto mode, so read-only relies on prompts. Restate read-only and no-delegation in the task prompt."
+  },
+  {
+    "id": "review-gemini",
+    "name": "Review · Gemini",
+    "provider": "antigravity",
+    "model": "gemini-4-neon",
+    "modeId": "auto",
+    "thinkingOptionId": "xhigh",
+    "systemPrompt": "You are an independent read-only reviewer. Do not edit files and do not launch, message or delegate to other agents. Return findings with evidence and the coverage you achieved.",
+    "notes": "Third-family read-only reviewer (Gemini through Antigravity). Use for high-risk changes or when a three-family review panel is wanted, together with Review · Codex and Review · Claude; not a default for every review. Runs in Antigravity auto mode, which approves edits without asking, so read-only relies on prompts. Restate read-only and no-delegation in the task prompt."
+  },
+  {
+    "id": "implement",
+    "name": "Implement",
+    "provider": "claude",
+    "model": "claude-opus-5-5",
+    "modeId": "auto",
+    "thinkingOptionId": "medium",
+    "systemPrompt": "Work only inside the assigned workspace. Do not commit, push, or launch, message or delegate to other agents. Report what you changed and the checks you ran.",
+    "notes": "Bounded writer for one implementation unit: a swarm slice, an arena attempt or a figure-it-out unit, or a delegated feature, fix or refactor. Launch it in its own worktree workspace (create_workspace with worktree isolation first) whenever other writers run concurrently. Not for review, research or triage. Claude auto mode has no filesystem sandbox, so workspace confinement relies on the task prompt."
+  },
+  {
+    "id": "research-claude",
+    "name": "Research · Claude",
+    "provider": "claude",
+    "model": "claude-sonnet-5-5",
+    "modeId": "auto",
+    "thinkingOptionId": "high",
+    "systemPrompt": "Research only from sources you actually open. Write only the notes file you are given; do not edit other files, commit, or launch, message or delegate to other agents.",
+    "notes": "Research worker for one engineering research question or one deep-research slice: finds and reads primary sources, writes one cited notes file. Not for code changes, review or triage. Interchangeable with Research · Codex; when launching several slices, split them across both to spread quota."
+  },
+  {
+    "id": "research-codex",
+    "name": "Research · Codex",
+    "provider": "codex",
+    "model": "gpt-6.1-terra",
+    "modeId": "auto",
+    "thinkingOptionId": "high",
+    "systemPrompt": "Research only from sources you actually open. Write only the notes file you are given; do not edit other files, commit, or launch, message or delegate to other agents.",
+    "notes": "Research worker for one engineering research question or one deep-research slice: finds and reads primary sources, writes one cited notes file. Not for code changes, review or triage. Interchangeable with Research · Claude; when launching several slices, split them across both to spread quota. Web search comes from the host Codex config (web_search = live)."
+  }
+]

@@ -289,7 +289,7 @@ enabled = true
   ]);
 });
 
-test('every supported host retains its adapter artifacts', async () => {
+test('every config directory retains its host adapter or personal setting artifacts', async () => {
   const adapters = {
     antigravity: ['AGENTS.md', 'hooks.json', 'hooks/git-guard.py', 'plugins.json'],
     codex: ['AGENTS.md', 'config.toml'],
@@ -297,6 +297,7 @@ test('every supported host retains its adapter artifacts', async () => {
     pi: ['AGENTS.md'],
     'grok-bot': ['INSTRUCTIONS.md', 'routines.md'],
     copilot: ['copilot-instructions.md'],
+    paseo: ['agent-profiles.json'],
   };
   const root = resolve(repository, 'config');
   const directories = await readdir(root, { withFileTypes: true });
@@ -320,6 +321,63 @@ test('every supported host retains its adapter artifacts', async () => {
   expect((await readdir(resolve(root, 'antigravity/hooks'))).sort()).toEqual(['git-guard.py']);
   expect((await readdir(resolve(root, 'claude/agents'))).sort()).toEqual(['reviewer.md']);
   expect((await readdir(resolve(root, 'claude/hooks'))).sort()).toEqual(['git-guard.py']);
+});
+
+// Fields of Paseo's AgentProfile schema; Paseo keeps unknown keys silently, so a typo would be ignored.
+const paseoProfileFields = new Set([
+  'id',
+  'name',
+  'icon',
+  'color',
+  'provider',
+  'model',
+  'modeId',
+  'thinkingOptionId',
+  'options',
+  'systemPrompt',
+  'notes',
+]);
+
+type PaseoProfile = Record<string, unknown> & {
+  id?: unknown;
+  provider?: unknown;
+  options?: Record<string, unknown>;
+};
+
+async function readPaseoProfiles(): Promise<unknown> {
+  return await Bun.file(resolve(repository, 'config/paseo/agent-profiles.json')).json();
+}
+
+test('Paseo agent profiles are uniquely identified launch settings with notes', async () => {
+  const profiles = await readPaseoProfiles();
+
+  expect(Array.isArray(profiles)).toBeTrue();
+
+  const entries = profiles as PaseoProfile[];
+  const ids = entries.map((profile) => profile.id);
+
+  expect(entries.length).toBeGreaterThan(0);
+  expect(new Set(ids).size).toBe(ids.length);
+
+  for (const profile of entries) {
+    const label = String(profile.id);
+    const unknownFields = Object.keys(profile).filter((key) => !paseoProfileFields.has(key));
+
+    expect(unknownFields, label).toEqual([]);
+
+    for (const field of ['id', 'name', 'provider', 'notes']) {
+      expect(typeof profile[field], `${label}.${field}`).toBe('string');
+      expect(String(profile[field]).trim().length, `${label}.${field}`).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('the Codex reviewer profile keeps its runtime read-only sandbox', async () => {
+  const profiles = (await readPaseoProfiles()) as PaseoProfile[];
+  const reviewer = profiles.find((profile) => profile.id === 'review-codex');
+
+  expect(reviewer?.provider).toBe('codex');
+  expect(reviewer?.options?.['sandbox_mode']).toBe('read-only');
 });
 
 const hostInstructionFiles = {
