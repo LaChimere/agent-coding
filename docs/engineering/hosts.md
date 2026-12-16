@@ -162,6 +162,43 @@ The owner ran the cold-start bundle in their Bot and supplied the resulting proj
 corrections and limits. Native import, routine execution and the revised methods remain unverified;
 the maintainer's local corrections are not another Grok run.
 
+## Paseo
+
+Paseo launches Claude Code, Codex, Antigravity and other agents. Each launched agent should load
+the engineering package through its own host as described above, but nobody has checked this for
+agents that Paseo launches. `config/paseo/agent-profiles.json` holds the owner's Paseo agent
+profiles. Each profile names launch settings (provider, model, thinking, mode, provider options,
+system prompt) and carries `notes`, which an orchestrating agent reads through `list_profiles`
+before it delegates. The profiles cover the engineering worker kinds: read-only reviewers from
+several model families, implementation and research.
+
+Profiles are host-wide daemon settings, and a write replaces the whole list. Run these commands
+from the repository root; they need `jq`. They apply the file and append any profiles that exist
+only on this host. When an `id` matches, the repository version wins. A host with no saved
+profiles gets the file unchanged, and a failed merge stops before anything is written. Do not copy
+host-only profiles into the tracked file.
+
+```sh
+merged="$(mktemp)"
+paseo daemon config get daemon.agentProfiles \
+  | jq -s '(.[0].value // []) as $host | .[1] as $repo
+      | $repo + [$host[] | select(.id as $id | ($repo | map(.id) | index($id)) == null)]' \
+      - config/paseo/agent-profiles.json > "$merged" \
+  && paseo daemon config set daemon.agentProfiles "$(cat "$merged")" \
+  && paseo reload
+rm "$merged"
+```
+
+Check the result with `paseo daemon config get daemon.agentProfiles` or the `list_profiles` tool.
+All profiles use auto modes. Only the Codex reviewer enforces read-only at runtime, through
+`sandbox_mode: "read-only"`. The other reviewers and every no-delegation rule depend on the
+system prompt and on the orchestrator restating them in the task prompt. Profiles do not make
+engineering methods choose Paseo. A session uses them when the user asks for Paseo profiles or a
+Paseo orchestration skill reads them, and the user can also pick one in the Paseo app's model
+picker. For Codex agents, Paseo's agent status repeats the requested model, while Claude agents
+also report the model their CLI declared at session start.
+[Acceptance](implementation.md) records the profile probes.
+
 ## User-invoked skills
 
 D-014 skills are hidden from model invocation and run when the user names them. The package
