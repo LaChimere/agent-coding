@@ -77,6 +77,7 @@ config/claude/           # Personal standing rules, method routing, reviewer sub
 config/pi/              # Pi entry instructions
 config/copilot/          # Retained personal policy and method routing
 config/grok-bot/         # Bot instructions and optional, inactive routine templates
+config/paseo/           # Paseo agent profiles for engineering reviewers, writers and researchers
 skills/                 # Independent specialist capabilities (currently image scanning)
 evals/                  # Isolated execution, behavior cases, immutable evidence and checks
 docs/                   # Contributor guidance, design decisions and qualification evidence
