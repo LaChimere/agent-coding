@@ -19,7 +19,7 @@ you call it by name, on hosts whose skill loader reads that setting (see
 | `implement-task` | Authorized features, repairs, refactors and performance work with evidence |
 | `create-verification-skill` | Project-local launch/doctor/drive/evidence/cleanup tools and a feature map, actually exercised |
 | `verify-behavior` | Observed behavior, failure paths, performance and side effects for a named version/environment |
-| `code-review` | Verified findings, counterevidence, review coverage and bounded re-review |
+| `code-review` | Verified findings, counterevidence, coverage and bounded re-review, with authorized isolated reproduction for high-impact functional risks |
 | `release-and-rollout` | Authorized integration/publication with exact artifacts, staged rollout and recovery |
 | `prevent-recurring-mistakes` | Structural or executable prevention proved against an actual prior error |
 | `maintain-verification-skill` | Proven map/harness corrections, separated from product regressions |
