@@ -27,6 +27,12 @@ only scope, location, duplication, and mapping into this report.
 Attach only source labels for aspects that actually ran and materially support the final finding.
 Do not use a neighboring label as a synonym for the issue category.
 
+Count interrogate evidence only after the primary reproduces a contract violation in a fresh
+copy. Merge it with ordinary findings by root cause. Preserve the method's commands, outputs,
+attribution, dropped and unrun candidates, archive location and coverage in this report.
+Ordinary findings still use the checks above, even without a rerun. Address contrary results
+explicitly and keep unsupported runtime claims out of the findings.
+
 ## Finding levels
 
 - **Blocker**: The change cannot safely merge because it creates a near-certain catastrophic or
@@ -58,5 +64,6 @@ run with reasons. A compact clean review needs no empty issue sections or full r
 
 For repeated review, retain finding identity and disposition through the existing record; do not
 create a parallel issue database. Integrate SPAR/Rubber Duck candidates into this report without
-pasting competing standalone verdicts. A merge recommendation names the exact reviewed revision
+pasting competing standalone verdicts. List decision disagreements separately from defects.
+A merge recommendation names the exact reviewed revision
 and outstanding CI, specialist and human approval gates. Saving or posting it needs task authority.

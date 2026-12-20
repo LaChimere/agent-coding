@@ -29,6 +29,16 @@ Read [the method index](references/reviewers/index.md). Decide applicability for
 tests, errors, types, spec and security from the changed risks. Read and apply every selected brief;
 a neighboring perspective is not a substitute. Honor explicit `only` and exclusions. Report method
 coverage and gaps, not just worker counts. Shared workers still apply each assigned method.
+Apply scope restrictions to extra checks and critics too. Only the primary selects and dispatches
+them. Assigned reviewers and verifiers never start another review or delegate.
+
+Select dynamic verification for high-impact functional risks with a concrete reproducible
+scenario, such as duplicate charges on retry, concurrent lost updates, data loss after recovery
+or migration, or dropped streaming frames. Skip it if excluded, if `only` omits it, or if the
+required reads, isolated copies, execution, evidence archive or cleanup exceed permissions.
+Explain material gaps and continue the permitted review. When selected, the primary reads and
+applies the [interrogate method](../../references/interrogate.md) directly to the pinned target
+and trusted requirements, without invoking the standalone skill.
 
 Inspect the diff, surrounding code and actual callers. Identify each candidate's trigger, reachable
 path, consequence and violated contract. Check guards, invariants, intentional behavior and tests
@@ -38,11 +48,10 @@ unless requested. An apparently passing command must be inspected to establish w
 For substantial changes or required independent review, use fresh-context review when the host
 supports it, following [independent execution](../../references/independent-review.md). The owner
 performs its own inspection and verifies candidates before accepting them. Missing required
-independence remains incomplete. Run an optional [rubber-duck](../rubber-duck/SKILL.md) critique for
+independence remains incomplete. Consider a [rubber-duck](../rubber-duck/SKILL.md) critique for
 material cross-component, state, security or migration blind spots. Use [spar](../spar/SKILL.md)
 only for an explicitly requested assumptions/trade-offs challenge. Give challengers the same target
-and trusted criteria without ordinary findings. Integrate supported issues and questions into one
-review; a SPAR disagreement is not automatically a defect.
+and trusted criteria without ordinary findings.
 
 ## Establish proportionate hard evidence
 

@@ -21,7 +21,7 @@ Applicability is decided here; do not open files for skipped aspects merely to c
 - **spec** — [spec.md](spec.md). Applicable only when the user supplies or the repository contains an
   authoritative specification. Skip it without asking when no such source exists.
 
-When the user says `only`, run only the named ordinary reviewers plus the scope work needed to run
+When the user says `only`, run only the named methods plus the scope work needed to run
 them safely. A neighboring reviewer does not substitute for an applicable one merely because it
 could notice the same code.
 

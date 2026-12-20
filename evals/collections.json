@@ -2,7 +2,7 @@
   "schema": "codex-evals/collections-v1",
   "collections": {
     "development": {
-      "version": "engineering-v1-research-2026-12-16",
+      "version": "engineering-v1-review-2026-12-21",
       "caseRoot": "cases/engineering-v1",
       "fixtureRoot": "fixtures",
       "exposure": "seen"

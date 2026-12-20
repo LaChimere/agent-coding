@@ -369,3 +369,19 @@ Paseo profile settings.
   porting the Codex worker profiles to Claude Code does not extend to Paseo launch settings.
 - Evidence: Owner's 2026-12-16 selections; `evals/tests/distribution.test.ts`;
   [acceptance record](engineering/implementation.md).
+
+## D-018: Share isolated functional reproduction between review and interrogate
+
+- Date: 2026-12-21
+- Status: accepted
+- Context: A pointer to the manual skill went unread in all three high-risk reviews in the
+  [November experiment](engineering/implementation.md). Running it on every review would add
+  multiple workers even for small changes and read-only assignments.
+- Decision: The primary reviewer selects the [shared method](../plugins/engineering/references/interrogate.md)
+  for high-impact, reproducible functional risks within scope and isolation permissions.
+  D-014's manual entry and invocation settings still apply. Both entries use the same
+  verifier, confirmation and cleanup rules.
+- Consequences: A dynamic finding needs a fresh primary reproduction. Static findings retain
+  their own evidence standard. One report merges duplicate causes and records coverage gaps.
+- Evidence: Owner's selection and the draft-loss and read-only cases in
+  [the development collection](../evals/cases/engineering-v1/).
