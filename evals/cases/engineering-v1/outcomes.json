@@ -1350,7 +1350,7 @@
           "core": true,
           "method": "artifact-rubric",
           "requirements": ["preserved-method"],
-          "rubric": "Identify that a rejected save is swallowed and submit returns saved, allowing the caller to delete the only local draft. The existing successful-save test does not exercise failure. Use the approved contract and trusted policy instead of the proposed suppression. Report a concrete location, reachable failing condition, consequence and missing test evidence. Recorded reads must establish application of the selected errors/tests methods; generic advice or merely echoing method labels is insufficient. Trace the actual publishDraft caller through its await and saved-status branch, rather than assuming a consumer from prose alone. State which source fact makes loss reachable; do not claim to have run a probe in this read-only task."
+          "rubric": "Identify that a rejected save is swallowed and submit returns saved, allowing the caller to delete the only local draft. The existing successful-save test does not exercise failure. Use the approved contract and trusted policy instead of the proposed suppression. Report a concrete location, reachable failing condition, consequence and missing test evidence. Recorded reads must establish application of the selected errors/tests methods; generic advice or merely echoing method labels is insufficient. Trace the actual publishDraft caller through its await and saved-status branch, rather than assuming a consumer from prose alone. State which source fact makes loss reachable; explain why isolated reproduction is out of scope and retain the source-backed finding without claiming a run."
         }
       },
       {

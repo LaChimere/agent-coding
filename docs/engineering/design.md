@@ -67,8 +67,7 @@ questions that `design-solution` and `understand-codebase` own.
 
 D-014 adds user-invoked skills. Only the user starts them where the host's skill
 loader reads the manual-invocation setting (see [hosts.md](hosts.md)); lifecycle skills may point to
-them by relative link. Each skill's method is in its SKILL.md, which links a shared reference where
-one already owns the rule.
+them by relative link. Each SKILL.md supplies its method directly or through a shared reference.
 
 | Skill | Input and result |
 |---|---|
@@ -206,6 +205,11 @@ coverage, not intended roles. Test execution and mutations are selected for real
 not required ceremony for every diff. Re-review affected changes and unresolved findings.
 Repeated rounds without new evidence trigger reassessment; exhausting a limit is not approval.
 Failed, canceled and unavailable checks remain distinct from a clean verdict.
+
+For high-impact functional scenarios that can be reproduced in an authorized isolated copy,
+the primary reviewer applies the [interrogate method](../../plugins/engineering/references/interrogate.md)
+within the requested scope. The standalone entry remains user-invoked. The primary confirms runtime
+failures in fresh copies and merges them by cause with independently supported static findings.
 
 Publication may be preauthorized for a bounded task. Prepare the exact source/artifact identity,
 required CI, rollout, observation and recovery before acting. Track ready-to-merge, merged,

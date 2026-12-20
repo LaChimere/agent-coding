@@ -42,15 +42,15 @@ does not establish improved runtime outcomes.
 
 ## User-invoked skills (D-014)
 
-Each skill's method is in its SKILL.md. The skills use host-neutral wording and the shared
-authority rules, and name no models. Evidence for each skill is recorded in
+Each SKILL.md contains its method or links to a shared reference. The skills use host-neutral
+wording and the shared authority rules, and name no models. Evidence for each skill is recorded in
 [implementation.md](implementation.md).
 
 | Capability | Owner | Main design choice |
 |---|---|---|
 | Multi-candidate synthesis | `arena` | Any model the host offers; the owner reads and scores every candidate |
 | Parallel fan-out with proven results | `swarm` | Host delegation; at most one relaunch; gaps are not passes |
-| Run-proven adversarial challenge | `interrogate` | Read-only target; isolated reproductions |
+| Run-proven adversarial challenge | `interrogate` and risk-selected checks in `code-review` | Both use `references/interrogate.md` for isolated attempts and fresh primary reruns |
 | Measured metric climbing | `optimize-metric` | No automatic commits or PRs; measurement checks inline |
 | Workflow design for large or unattended work | `figure-it-out` | Framing checkpoint before long runs; append-only decision log |
 | Pause, resume and recall | `resume-work` | One checkpoint contract; no automatic WIP commit; host session records |
