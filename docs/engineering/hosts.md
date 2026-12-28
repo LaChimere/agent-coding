@@ -164,40 +164,72 @@ the maintainer's local corrections are not another Grok run.
 
 ## Paseo
 
-Paseo launches Claude Code, Codex, Antigravity and other agents. Each launched agent should load
-the engineering package through its own host as described above, but nobody has checked this for
-agents that Paseo launches. `config/paseo/agent-profiles.json` holds the owner's Paseo agent
-profiles. Each profile names launch settings (provider, model, thinking, mode, provider options,
-system prompt) and carries `notes`, which an orchestrating agent reads through `list_profiles`
-before it delegates. The profiles cover the engineering worker kinds: read-only reviewers from
-several model families, implementation and research.
+Paseo launches agents through providers such as Codex, Claude Code and Antigravity. Select a
+profile in the app's model picker or ask a session to use Paseo profiles. An orchestrator reads
+`notes` through `list_profiles` before delegating. The [profile file](../../config/paseo/agent-profiles.json)
+defines the launch settings and prompts. Engineering skills leave the choice of host to the caller.
 
-Profiles are host-wide daemon settings, and a write replaces the whole list. Run these commands
-from the repository root; they need `jq`. They apply the file and append any profiles that exist
-only on this host. When an `id` matches, the repository version wins. A host with no saved
-profiles gets the file unchanged, and a failed merge stops before anything is written. Do not copy
-host-only profiles into the tracked file.
+### Choose a role
+
+| Role | When to use it | What to supply |
+|---|---|---|
+| Ordinary Worker | A bounded change, fix, test, investigation or routine review | Scope, relevant files and acceptance criteria |
+| Complex Worker | Diagnosis or implementation across components, including a takeover | Expected behavior, affected callers and evidence from earlier attempts |
+| Reviewer | An independent assessment of a fixed change or design. Gemini can review GPT work across model families. | The target, criteria and assigned questions in a fresh context, without prior conclusions |
+| Critical Reviewer | High-risk correctness or security questions and major architectural decisions | The fixed target, risks and contracts to check |
+| Deep Critical Reviewer | A specific critical question left open by an earlier review | The question, prior reasoning, evidence, counterexamples and remaining uncertainty |
+| Researcher | One external research question or one part of a larger investigation | The question and a dedicated notes file for primary sources and citations |
+
+If an Ordinary Worker cannot explain a failure, distinguish missing context or tool errors from
+a reasoning limit. For a complex takeover, stop the previous writer and pass its diff, failed
+checks and ruled-out explanations to the Complex Worker. Give concurrent writers separate
+worktrees. For parallel research, split questions across available providers as quota allows
+and assign each researcher a separate notes file.
+
+All profiles use auto modes. Codex workers request `workspace-write` and Codex reviewers
+request `read-only`. Specify the workspace boundary for Claude workers. Restate read-only
+requirements for Claude and Gemini reviewers and the no-delegation rule for every assignment.
+These constraints rely on prompts where the host does not enforce them.
+
+### Apply profiles to a host
+
+A write replaces the daemon's entire profile list. The merge below uses the repository entry
+for each matching `id`, including its model and prompt, and keeps host-only profiles. Display
+names can change while IDs stay stable. Check local model choices before applying, especially when
+the host uses different Claude versions. Keep host-only settings out of the tracked file.
+
+Run this preview from the repository root with `jq`. It summarizes names, models and reasoning
+effort. Inspect `$merged` for the full prompts, notes and permissions before applying.
+To retire the former general Codex reviewer
+on an older host, first confirm that `review-codex` is the old profile, then change
+`retired='[]'` to `retired='["review-codex"]'` and rerun the preview.
 
 ```sh
-merged="$(mktemp)"
-paseo daemon config get daemon.agentProfiles \
-  | jq -s '(.[0].value // []) as $host | .[1] as $repo
-      | $repo + [$host[] | select(.id as $id | ($repo | map(.id) | index($id)) == null)]' \
-      - config/paseo/agent-profiles.json > "$merged" \
-  && paseo daemon config set daemon.agentProfiles "$(cat "$merged")" \
-  && paseo reload
-rm "$merged"
+retired='[]'
+current="$(paseo daemon config get daemon.agentProfiles)" &&
+merged="$(jq -ce --argjson current "$current" --argjson retired "$retired" '
+  ($current.value // []) as $host
+  | (map(.id) + $retired) as $managed
+  | . + [$host[] | select(.id as $id | ($managed | index($id)) == null)]
+' config/paseo/agent-profiles.json)" &&
+jq -n --argjson current "$current" --argjson merged "$merged" '
+  def summary: map({id, name, model, thinkingOptionId});
+  {before: (($current.value // []) | summary), after: ($merged | summary)}'
 ```
 
-Check the result with `paseo daemon config get daemon.agentProfiles` or the `list_profiles` tool.
-All profiles use auto modes. Only the Codex reviewer enforces read-only at runtime, through
-`sandbox_mode: "read-only"`. The other reviewers and every no-delegation rule depend on the
-system prompt and on the orchestrator restating them in the task prompt. Profiles do not make
-engineering methods choose Paseo. A session uses them when the user asks for Paseo profiles or a
-Paseo orchestration skill reads them, and the user can also pick one in the Paseo app's model
-picker. For Codex agents, Paseo's agent status repeats the requested model, while Claude agents
-also report the model their CLI declared at session start.
-[Acceptance](implementation.md) records the profile probes.
+After a successful preview, apply the result in the same shell. If the saved profile list has
+changed, rerun the preview. Check the loaded profiles with `list_profiles`.
+
+```sh
+latest="$(paseo daemon config get daemon.agentProfiles)" &&
+[ "$latest" = "$current" ] &&
+paseo daemon config set daemon.agentProfiles "${merged:?Run the preview first}" &&
+paseo reload
+```
+
+Paseo's Codex agent status repeats the requested model. Claude agents also report the model
+their CLI declared at session start. The [acceptance record](implementation.md) covers the
+profile checks. Engineering package discovery by agents launched through Paseo remains unverified.
 
 ## User-invoked skills
 
