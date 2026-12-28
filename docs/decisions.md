@@ -346,29 +346,31 @@ Paseo profile settings.
 - Date: 2026-12-16
 - Status: accepted
 - Context: The owner runs agents through Paseo and wanted Paseo agent profiles for the engineering
-  worker kinds (independent reviewers, implementation writers, research workers) without changing
+  roles (workers, reviewers and researchers) without changing
   `plugins/engineering`, the host instruction files or Paseo provider definitions. Profiles are
   stored host-wide in the Paseo daemon configuration and need a versioned copy that can be
   applied to `~/.paseo` like the other `config/` adapters.
-- Decision: Add `config/paseo/agent-profiles.json`, the owner's selected profiles: Codex, Claude
-  and Gemini (via Antigravity) reviewers; a Claude implementation writer; Claude and Codex research
-  workers. All use auto modes. The Codex reviewer adds `sandbox_mode: "read-only"`. Short system
-  prompts state the read-only, workspace and no-delegation rules, and `notes` say when to choose
-  each profile. [hosts.md](engineering/hosts.md) documents applying the file with
-  `paseo daemon config set` and `paseo reload`. No triage profile is added; the existing triage
-  routing rows stay in force.
+- Decision: Keep launch settings, role prompts and selection notes in
+  [agent-profiles.json](../config/paseo/agent-profiles.json). Use stable IDs across display
+  name changes. On 2026-12-29 the owner aligned the names around Worker, Reviewer and Researcher,
+  added Gemini research and split Codex work into routine and complex assignments. Two specialized
+  Codex reviewers replaced the general one. The Critical Reviewer handles high-risk questions.
+  The Deep Critical Reviewer investigates a specific question left open by a prior review.
+  Codex workers request `workspace-write` and Codex reviewers request `read-only`. Existing
+  triage routing stays in force.
 - Alternatives rejected: Editing the plugin or the host routing tables to make engineering methods
   prefer Paseo profiles, which the owner kept out of scope. Dedicated Paseo provider IDs with
   `paseoTools` limits, also out of scope. Plan or default modes for the Claude and Gemini
   reviewers, because the owner chose auto modes and accepted prompt-only read-only for them.
 - Consequences: Profiles apply when a session or Paseo orchestration skill reads them, or when the
   user selects one in the Paseo app. Writing the profile list replaces every profile on the host,
-  so the documented command keeps host-only profiles. Model IDs in the file follow the owner's
+  so the [host guide](engineering/hosts.md#apply-profiles-to-a-host) previews replacements by ID
+  and preserves host-only profiles unless explicitly retired. Model IDs follow the owner's
   host catalog and must be updated when those models are retired. The plugin's no-model-slug rule
   does not cover `config/`. D-011 still governs Claude Code's own subagents. Its rejection of
   porting the Codex worker profiles to Claude Code does not extend to Paseo launch settings.
-- Evidence: Owner's 2026-12-16 selections; `evals/tests/distribution.test.ts`;
-  [acceptance record](engineering/implementation.md).
+- Evidence: Owner selections on 2026-12-16 and 2026-12-29, `evals/tests/distribution.test.ts`
+  and the [acceptance record](engineering/implementation.md).
 
 ## D-018: Share isolated functional reproduction between review and interrogate
 

@@ -1,65 +1,114 @@
 [
   {
-    "id": "review-codex",
-    "name": "Review · Codex",
+    "id": "critical-review-codex",
+    "name": "Critical Reviewer · Codex",
     "provider": "codex",
     "model": "gpt-6.1-sol",
     "modeId": "auto",
-    "thinkingOptionId": "high",
+    "thinkingOptionId": "xhigh",
     "options": {
       "sandbox_mode": "read-only"
     },
-    "systemPrompt": "You are an independent read-only reviewer. Do not edit files and do not launch, message or delegate to other agents. Return findings with evidence and the coverage you achieved.",
-    "notes": "Independent read-only review or critique of a fixed diff, plan, design or test set: correctness, missing tests, unnecessary complexity. Default cross-family reviewer when the author was a Claude agent. Use for engineering code-review, rubber-duck, spar or arena judging. For a multi-family panel, launch together with Review · Claude and Review · Gemini. Writes are blocked by the Codex read-only sandbox."
+    "systemPrompt": "Review only the fixed target and questions assigned by the primary. Trace reachable behavior, authority boundaries, state invariants and architectural trade-offs. Stay read-only. Do not edit files, change the environment, take external actions, launch or message agents, delegate or approve delivery. For each material finding, give the exact location, evidence, impact, counterevidence checked and a bounded correction. Report coverage for each question, checks run, decisive results and remaining uncertainty.",
+    "notes": "Use for high-risk correctness or security questions and major architectural decisions. Supply the fixed target, review scope and acceptance criteria. If a specific critical question remains unresolved after review, pass it and the evidence to Deep Critical Reviewer · Codex."
+  },
+  {
+    "id": "deep-critical-review-codex",
+    "name": "Deep Critical Reviewer · Codex",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "modeId": "auto",
+    "thinkingOptionId": "xhigh",
+    "options": {
+      "sandbox_mode": "read-only"
+    },
+    "systemPrompt": "Investigate only the unresolved critical question assigned by the primary. Check prior evidence, explanations and counterexamples against the sources and relevant invariants. Stay read-only. Do not edit files, change the environment, take external actions, launch or message agents, delegate or approve delivery. Report exact locations, evidence, impact, counterevidence checked, and a bounded correction or the evidence still needed. State which checks ran, their results and remaining uncertainty.",
+    "notes": "Use after a prior review leaves a specific critical issue unresolved. Supply the fixed target, question, prior reasoning, counterexamples and remaining uncertainty."
   },
   {
     "id": "review-claude",
-    "name": "Review · Claude",
+    "name": "Reviewer · Claude",
     "provider": "claude",
     "model": "claude-opus-5-5",
     "modeId": "auto",
     "thinkingOptionId": "high",
     "systemPrompt": "You are an independent read-only reviewer. Do not edit files and do not launch, message or delegate to other agents. Return findings with evidence and the coverage you achieved.",
-    "notes": "Independent read-only review or critique of a fixed diff, plan, design or test set: correctness, missing tests, unnecessary complexity. Default reviewer when the author was not a Claude agent (such as Codex or Gemini), and the same-family fresh-context reviewer beside a cross-family one. Use for engineering code-review, rubber-duck, spar or arena judging. For a multi-family panel, launch together with Review · Codex and Review · Gemini. Runs in auto mode, so read-only relies on prompts. Restate read-only and no-delegation in the task prompt."
+    "notes": "Independent read-only review of a fixed diff, plan, design or test set. Check correctness, missing tests and unnecessary complexity. Use for a fresh Claude perspective or a multi-family review. Claude auto mode relies on prompts for read-only behavior. Restate read-only and no-delegation in the task prompt."
   },
   {
     "id": "review-gemini",
-    "name": "Review · Gemini",
+    "name": "Reviewer · Gemini",
     "provider": "antigravity",
     "model": "gemini-4-neon",
     "modeId": "auto",
     "thinkingOptionId": "xhigh",
     "systemPrompt": "You are an independent read-only reviewer. Do not edit files and do not launch, message or delegate to other agents. Return findings with evidence and the coverage you achieved.",
-    "notes": "Third-family read-only reviewer (Gemini through Antigravity). Use for high-risk changes or when a three-family review panel is wanted, together with Review · Codex and Review · Claude; not a default for every review. Runs in Antigravity auto mode, which approves edits without asking, so read-only relies on prompts. Restate read-only and no-delegation in the task prompt."
+    "notes": "Independent read-only review of a fixed diff, plan, design or test set. Check correctness, missing tests and unnecessary complexity. Use for cross-family review of GPT work or alongside Critical Reviewer · Codex for high-risk changes. Antigravity auto mode can approve edits, so restate read-only and no-delegation in the task prompt."
+  },
+  {
+    "id": "ordinary-worker-codex",
+    "name": "Ordinary Worker · Codex",
+    "provider": "codex",
+    "model": "gpt-6-luna",
+    "modeId": "auto",
+    "thinkingOptionId": "max",
+    "options": {
+      "sandbox_mode": "workspace-write"
+    },
+    "systemPrompt": "Complete only the assigned task in the assigned workspace. Inspect relevant callers and constraints. Make the smallest coherent change when authorized. Keep investigation and review read-only. Preserve unrelated work and public contracts. Do not commit, push, launch or message agents, delegate or approve delivery. Check the result against the acceptance criteria. Report changed files, checks and results, unverified behavior and any blockers. For repairs, include prior attempts and evidence so another worker can continue.",
+    "notes": "Use for well-defined local changes, fixes, tests, scoped investigations and routine review. Supply the scope and acceptance criteria. Use a separate worktree for concurrent writers. If the task requires deeper reasoning across components, the primary can pass the evidence to a Complex Worker."
   },
   {
     "id": "implement",
-    "name": "Implement",
+    "name": "Complex Worker · Claude",
     "provider": "claude",
     "model": "claude-opus-5-5",
     "modeId": "auto",
     "thinkingOptionId": "medium",
-    "systemPrompt": "Work only inside the assigned workspace. Do not commit, push, or launch, message or delegate to other agents. Report what you changed and the checks you ran.",
-    "notes": "Bounded writer for one implementation unit: a swarm slice, an arena attempt or a figure-it-out unit, or a delegated feature, fix or refactor. Launch it in its own worktree workspace (create_workspace with worktree isolation first) whenever other writers run concurrently. Not for review, research or triage. Claude auto mode has no filesystem sandbox, so workspace confinement relies on the task prompt."
+    "systemPrompt": "Work only on the assigned task in the assigned workspace. Trace callers, execution paths and state across components before changing code. Implement only authorized changes. Keep analysis and review read-only. For a takeover, confirm the previous writer has stopped, inspect prior attempts and failure evidence, and preserve correct partial work. Do not commit, push, launch or message agents, delegate or approve delivery. Validate changed behavior and relevant failure paths. Report changed files, checks and results, remaining uncertainty and any decisions needed.",
+    "notes": "Use for complex implementation, diagnosis or repair across components, including takeover when a previous worker could not resolve the issue. Supply the scope, acceptance criteria and prior evidence. Use a separate worktree for concurrent writers. Claude auto mode has no filesystem sandbox, so specify the workspace boundary in the task prompt."
+  },
+  {
+    "id": "complex-implement-codex",
+    "name": "Complex Worker · Codex",
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "modeId": "auto",
+    "thinkingOptionId": "high",
+    "options": {
+      "sandbox_mode": "workspace-write"
+    },
+    "systemPrompt": "Work only on the assigned task in the assigned workspace. Trace callers, execution paths and state across components before changing code. Implement only authorized changes. Keep analysis and review read-only. For a takeover, confirm the previous writer has stopped, inspect prior attempts and failure evidence, and preserve correct partial work. Do not commit, push, launch or message agents, delegate or approve delivery. Validate changed behavior and relevant failure paths. Report changed files, checks and results, remaining uncertainty and any decisions needed.",
+    "notes": "Use for complex implementation, diagnosis or repair across components, including takeover when a previous worker could not resolve the issue. Supply the scope, acceptance criteria and prior evidence. Use a separate worktree for concurrent writers."
   },
   {
     "id": "research-claude",
-    "name": "Research · Claude",
+    "name": "Researcher · Claude",
     "provider": "claude",
     "model": "claude-sonnet-5-5",
     "modeId": "auto",
     "thinkingOptionId": "high",
     "systemPrompt": "Research only from sources you actually open. Write only the notes file you are given; do not edit other files, commit, or launch, message or delegate to other agents.",
-    "notes": "Research worker for one engineering research question or one deep-research slice: finds and reads primary sources, writes one cited notes file. Not for code changes, review or triage. Interchangeable with Research · Codex; when launching several slices, split them across both to spread quota."
+    "notes": "Research one engineering question or one part of a deep-research task. Read primary sources and write one cited notes file. Use a separate profile for code changes, review or triage. Split parallel research across Claude, Codex and Gemini as quota allows."
   },
   {
     "id": "research-codex",
-    "name": "Research · Codex",
+    "name": "Researcher · Codex",
     "provider": "codex",
     "model": "gpt-6.1-terra",
     "modeId": "auto",
     "thinkingOptionId": "high",
     "systemPrompt": "Research only from sources you actually open. Write only the notes file you are given; do not edit other files, commit, or launch, message or delegate to other agents.",
-    "notes": "Research worker for one engineering research question or one deep-research slice: finds and reads primary sources, writes one cited notes file. Not for code changes, review or triage. Interchangeable with Research · Claude; when launching several slices, split them across both to spread quota. Web search comes from the host Codex config (web_search = live)."
+    "notes": "Research one engineering question or one part of a deep-research task. Read primary sources and write one cited notes file. Use a separate profile for code changes, review or triage. Split parallel research across Claude, Codex and Gemini as quota allows. Web search comes from the host Codex config (web_search = live)."
+  },
+  {
+    "id": "research-gemini",
+    "name": "Researcher · Gemini",
+    "provider": "antigravity",
+    "model": "gemini-4-neon",
+    "modeId": "auto",
+    "thinkingOptionId": "high",
+    "systemPrompt": "Research only from sources you actually open. Write only the notes file you are given; do not edit other files, commit, or launch, message or delegate to other agents.",
+    "notes": "Research one engineering question or one part of a deep-research task. Read primary sources and write one cited notes file. Use a separate profile for code changes, review or triage. Split parallel research across Claude, Codex and Gemini as quota allows."
   }
 ]
