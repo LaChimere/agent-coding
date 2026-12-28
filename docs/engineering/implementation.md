@@ -5,6 +5,28 @@ review/repair records under ignored `evals/out/` are not attached to this PR. PR
 independently inspect those records from the repository. The committed corpus controls and
 distribution tests can be rerun; they do not make the separate native and review evidence public.
 
+## 2026-12-29 Paseo roles and migration checks
+
+The [role guide](hosts.md#choose-a-role) covers the Worker, Reviewer and Researcher changes
+recorded in [D-017](../decisions.md#d-017-keep-paseo-agent-profiles-as-retained-personal-settings-in-configpaseo).
+After reload, `list_profiles` returned the same ten IDs and display names as the repository.
+The Codex workers and specialized reviewers matched their native role configurations for
+model, reasoning effort and sandbox setting.
+
+- The [migration preview](hosts.md#apply-profiles-to-a-host) read the local daemon configuration.
+  Applying the repository file would replace the host's Claude Opus 5.6 selections with Opus 5.5
+  for review and complex work and Sonnet 5.5 for research. The Claude and Gemini reviewer notes
+  also differed. The live check stopped at preview.
+- With a simulated Paseo CLI, the documented shell commands handled unset and empty lists,
+  replaced matching IDs, retained host-only profiles and retired the old reviewer on request.
+  Invalid JSON and a changed list between preview and apply both blocked the simulated write.
+- `bun test --isolate tests/distribution.test.ts` in `evals/` passed all 64 tests, including
+  both Codex reviewer sandbox settings. `git diff --check` passed.
+
+These checks covered configuration and migration. Agent execution, prompt delivery and runtime
+sandbox enforcement for the revised profiles remain unverified. The December 16 probes below
+cover the earlier profiles.
+
 ## 2026-12-16 Paseo agent profiles — six profiles probed on the owner's host
 
 Decided in [D-017](../decisions.md). Added `config/paseo/agent-profiles.json` with the owner's

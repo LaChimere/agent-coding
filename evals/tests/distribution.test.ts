@@ -372,13 +372,16 @@ test('Paseo agent profiles are uniquely identified launch settings with notes', 
   }
 });
 
-test('the Codex reviewer profile keeps its runtime read-only sandbox', async () => {
-  const profiles = (await readPaseoProfiles()) as PaseoProfile[];
-  const reviewer = profiles.find((profile) => profile.id === 'review-codex');
+test.each(['critical-review-codex', 'deep-critical-review-codex'])(
+  'the %s profile keeps its runtime read-only sandbox',
+  async (id) => {
+    const profiles = (await readPaseoProfiles()) as PaseoProfile[];
+    const reviewer = profiles.find((profile) => profile.id === id);
 
-  expect(reviewer?.provider).toBe('codex');
-  expect(reviewer?.options?.['sandbox_mode']).toBe('read-only');
-});
+    expect(reviewer?.provider).toBe('codex');
+    expect(reviewer?.options?.['sandbox_mode']).toBe('read-only');
+  },
+);
 
 const hostInstructionFiles = {
   antigravity: 'config/antigravity/AGENTS.md',
